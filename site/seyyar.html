@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seyyar · Arda Dağdeviren</title>
+<meta name="description" content="Seyyar is a phygital auction for public space. Modular display units, a mobile app and an auction service bring bidding back to bazaars, museums and malls.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Inter+Tight:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F1EC;--ink:#1C1B19;--mute:#6A6760;--line:rgba(28,27,25,.12);--line2:rgba(28,27,25,.28);--acc:#3E8E6E;--dark:#14100C;--serif:'Newsreader',Georgia,serif;--mono:'Geist Mono',ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;line-height:1;color:var(--mute)}
+:focus-visible{outline:1.5px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 4vw}
+nav{position:sticky;top:0;z-index:5;background:rgba(243,241,236,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:24px}
+nav .who{font:500 17px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.01em}
+nav .who span{color:var(--mute);margin-right:10px;font-weight:400}
+nav ol{display:flex;gap:22px;margin:0;padding:0;list-style:none}
+nav ol a{transition:color .2s}nav ol a:hover{color:var(--ink)}
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:96px;align-items:start}
+.num{display:block;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:28px}
+h1{margin:0;font:300 clamp(72px,10vw,148px)/.9 var(--serif);letter-spacing:-.03em}
+h2{margin:0 0 24px;font:300 44px/1.05 var(--serif);letter-spacing:-.01em}
+h3{margin:0 0 18px;font:300 34px/1.1 var(--serif);letter-spacing:-.01em}
+.lede{font:300 24px/1.4 var(--serif);margin:28px 0 0;max-width:22ch}
+p{margin:0 0 16px;max-width:52ch;color:#3E3C38}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:36px}
+.list{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:36px 150px 1fr;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.55;color:#3E3C38}
+.list li b{font:400 18px/1.3 var(--serif);color:var(--ink)}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:3px;background:#E4E1DA}
+figcaption{margin-top:12px;line-height:1.5}
+.hero{margin-top:72px}
+.g{display:grid;gap:16px;margin-top:64px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.span2{grid-column:span 2}
+.g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.full{grid-column:1/-1}
+.crop img{aspect-ratio:var(--ar,4/3);object-fit:cover}
+.organ figcaption{display:flex;flex-direction:column;gap:6px}
+.organ .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.organ b{font:400 22px/1.2 var(--serif);color:var(--ink)}
+.organ .dim{color:var(--acc)}
+.organ span.t{font-size:14px;line-height:1.55;color:var(--mute)}
+.matrix{margin-top:64px;border-top:1px solid var(--line)}
+.matrix table{width:100%;border-collapse:collapse}
+.matrix th{font:400 10.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:400;padding:18px 4px;text-align:center}
+.matrix th:first-child{text-align:left;width:26%}
+.matrix td{border-top:1px solid var(--line);height:76px;text-align:center}
+.matrix td:first-child{text-align:left;font:300 22px/1.2 var(--serif)}
+.dot{display:inline-block;border-radius:50%;background:var(--ink);vertical-align:middle}
+.dot.hi{background:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding-top:18px;border-top:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:10px}
+.flow{position:relative;margin-top:72px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.flow::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--ink)}
+.flow div{position:relative;padding-top:30px}
+.flow i{position:absolute;left:50%;top:0;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--ink)}
+.flow div:nth-child(2) i{background:var(--acc);width:15px;height:15px;margin-left:-7.5px;top:-2px}
+.flow b{display:block;font:300 24px/1.2 var(--serif);margin-bottom:8px}
+.flow em{position:absolute;top:-24px;font-style:normal}
+.flow .a1{left:33.3%;transform:translateX(-50%)}.flow .a2{left:66.6%;transform:translateX(-50%)}
+.steps{margin-top:72px}
+.step{padding-top:56px;margin-top:56px;border-top:1px solid var(--line)}
+.step:first-child{margin-top:0}
+.step .num{border:0;padding:0;margin:0 0 14px;color:var(--acc)}
+.phones{display:grid;gap:24px;align-items:end}
+.phone{background:#16120F;padding:7px;border-radius:38px;box-shadow:0 24px 48px rgba(20,16,12,.12)}
+.phone img{display:block;width:100%;height:auto;border-radius:31px;background:#FBF7F1}
+.pair{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:48px}
+.trio{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:24px}
+.note{font-size:14px;line-height:1.55;color:var(--mute);max-width:30ch}
+.bleed{margin:56px 0 0}
+.bleed img{border-radius:3px}
+.credits{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:40px;padding-bottom:48px}
+.next{font:300 32px/1 var(--serif);color:var(--ink)}
+.next:hover{color:var(--acc)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform 1s var(--ease)}.rv.in{opacity:1;transform:none}
+@media (max-width:860px){.head{grid-template-columns:1fr;gap:40px}nav ol{display:none}.list li{grid-template-columns:28px 1fr}.list li span:last-child{grid-column:2}.g2,.g3,.g21{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.span2{grid-column:auto}.pair,.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.pair>figure:first-child,.trio>figure:first-child,.trio>.note{grid-column:1/-1}.matrix{overflow-x:auto}.matrix table{min-width:640px}.flow{grid-template-columns:1fr;text-align:left;gap:28px}.flow::before{left:5px;right:auto;width:1px;top:0;bottom:0;height:auto}.flow div{padding:0 0 0 32px}.flow i{left:0;margin-left:0;top:6px}.flow div:nth-child(2) i{margin-left:-2px;top:4px}.flow em{display:none}h2{font-size:36px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="who" href="index.html#seyyar"><span>←</span>Arda Dağdeviren</a>
+  <ol class="mono"><li><a href="#top">01 Seyyar</a></li><li><a href="#concept">02 Concept</a></li><li><a href="#system">03 System</a></li><li><a href="#frame">04 Frame</a></li><li><a href="#organs">05 Organs</a></li><li><a href="#journey">06 Journey</a></li></ol>
+</div></nav>
+
+<section id="top"><div class="wrap">
+  <div class="head">
+    <div>
+      <span class="mono num">01 · Industrial Design · 2026 · Diploma project</span>
+      <h1>Seyyar</h1>
+      <p class="lede">A phygital auction for public space.</p>
+    </div>
+    <div style="padding-top:64px">
+      <p>Auctions used to be social events. In bazaars and bedestens people looked at objects together and set their value together.</p>
+      <p>Today the same exchange happens on screens. People take part online but stay apart in physical space. Seyyar asks how that shared moment can return to public life.</p>
+      <p>Seyyar means portable. In Turkish the word names a seller who works from a cart or a street stand.</p>
+      <div class="meta"><span class="mono">Mimar Sinan Fine Arts University</span><span class="mono">Display units · App · Service</span><span class="mono">Partly enclosed public space</span></div>
+    </div>
+  </div>
+  <figure class="hero rv"><img src="seyyar/cover.jpg" alt="Three Seyyar display units against a stone wall in a public hall, people walking past and looking at the objects."></figure>
+</div></section>
+
+<section id="concept"><div class="wrap">
+  <div class="head">
+    <div>
+      <span class="mono num">02 · Concept</span>
+      <h2>Same frame. Different breath.</h2>
+      <p>One frame carries many display modules. The project calls them organs. Each venue gets its own mix, so the same product takes a different form in a bazaar, a museum and a mall.</p>
+    </div>
+    <ol class="list">
+      <li><span class="mono">01</span><b>Frame</b><span>A steel skeleton with a slot grid. It stays the same everywhere.</span></li>
+      <li><span class="mono">02</span><b>Organs</b><span>Display modules for one kind of object each. They change from venue to venue.</span></li>
+      <li><span class="mono">03</span><b>App</b><span>Consigning, trying on, bidding and collecting all run through the phone.</span></li>
+    </ol>
+  </div>
+  <div class="g g3">
+    <figure class="crop rv" style="--ar:32/45"><img src="seyyar/venue-bazaar.jpg" alt="A Seyyar unit at the Grand Bazaar with a turntable, a radio, a vase and a painting." loading="lazy"><figcaption class="mono">Grand Bazaar · Antiques and art</figcaption></figure>
+    <figure class="crop rv" style="--ar:32/45"><img src="seyyar/venue-museum.jpg" alt="A Seyyar unit at the Military Museum with a leather flight jacket and collector pieces." loading="lazy"><figcaption class="mono">Military Museum · Collector pieces</figcaption></figure>
+    <figure class="crop rv" style="--ar:32/45"><img src="seyyar/venue-mall.jpg" alt="A Seyyar unit in a shopping mall with a jacket, shoes and bags." loading="lazy"><figcaption class="mono">Shopping mall · Fashion and accessories</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="system"><div class="wrap">
+  <div class="head">
+    <div>
+      <span class="mono num">03 · System</span>
+      <h2>The system arranges. You bid.</h2>
+      <p>Seyyar reads a venue before it suggests a setup. Foot traffic, visitor profile and past sales feed a venue and category matrix.</p>
+      <p>The result is an organ configuration for that site.</p>
+    </div>
+    <ol class="list">
+      <li><span class="mono">01</span><b>Venue data</b><span>Traffic, visitor profile and sales history.</span></li>
+      <li><span class="mono">02</span><b>Suggestion</b><span>The product service layer reads the matrix and proposes a mix of organs.</span></li>
+      <li><span class="mono">03</span><b>Setup</b><span>After approval the frame is fitted on site. Each setup feeds the next suggestion.</span></li>
+    </ol>
+  </div>
+  <div class="matrix rv">
+    <table>
+      <thead><tr><th>Demand</th><th>Clothing</th><th>Jewellery</th><th>Collectibles</th><th>Art</th><th>Music</th><th>Technology</th></tr></thead>
+      <tbody id="mx"></tbody>
+    </table>
+    <div class="legend mono"><span><i class="dot" style="width:13px;height:13px;opacity:.24"></i>Low</span><span><i class="dot" style="width:27px;height:27px;opacity:.48"></i>Medium</span><span><i class="dot hi" style="width:41px;height:41px"></i>High demand</span></div>
+  </div>
+  <div class="flow rv">
+    <em class="mono a1">Analysis</em><em class="mono a2">Approval</em>
+    <div><i></i><b>Venue data</b><span class="mono">Traffic · profile · history</span></div>
+    <div><i></i><b>System suggestion</b><span class="mono">Product service layer</span></div>
+    <div><i></i><b>Organ configuration</b><span class="mono">Installed on site</span></div>
+  </div>
+</div></section>
+
+<section id="frame"><div class="wrap">
+  <div class="head">
+    <div>
+      <span class="mono num">04 · Frame</span>
+      <h2>One frame. Two types.</h2>
+      <p>Vertical profiles sit on the base. Every organ fixes to them with M12 bolts. Slot spacing follows the smallest organ, so any organ fits any slot.</p>
+    </div>
+    <ol class="list">
+      <li><span class="mono">01</span><b>Frame A and B</b><span>A single bay and a split bay for mixed organ sizes.</span></li>
+      <li><span class="mono">02</span><b>Perforated beam</b><span>Extra connection points for more freedom.</span></li>
+      <li><span class="mono">03</span><b>Hidden lock</b><span>Keeps each organ closed until the app opens it.</span></li>
+      <li><span class="mono">04</span><b>Base</b><span>The electronics sit inside and stay out of sight.</span></li>
+    </ol>
+  </div>
+  <div class="g g4">
+    <figure class="span2 crop rv" style="--ar:4/5"><img src="seyyar/frame-a.jpg" alt="Frame A, front view, with beams and a perforated base." loading="lazy"><figcaption class="mono">Frame A</figcaption></figure>
+    <figure class="crop rv" style="--ar:2/5"><img src="seyyar/frame-side.jpg" alt="Side view of the frame with organs hanging on the vertical profile." loading="lazy"><figcaption class="mono">Side view</figcaption></figure>
+    <div style="display:grid;gap:16px;align-content:start">
+      <figure class="crop rv" style="--ar:4/5"><img src="seyyar/bolts.jpg" alt="M12 bolts above a beam." loading="lazy"><figcaption class="mono">M12 bolts</figcaption></figure>
+      <figure class="crop rv" style="--ar:4/5"><img src="seyyar/lock.jpg" alt="The hidden lock behind the glass." loading="lazy"><figcaption class="mono">Hidden lock</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section id="organs"><div class="wrap">
+  <div class="head">
+    <div>
+      <span class="mono num">05 · Organs</span>
+      <h2>Six organs. One slot system.</h2>
+      <p>Each organ is a display made for one kind of object. They share the same fixing, so a venue can swap them as its audience changes.</p>
+    </div>
+    <div></div>
+  </div>
+  <div class="g g3" style="row-gap:48px">
+    <figure class="organ crop rv" style="--ar:1/1"><img src="seyyar/organ-clothing.jpg" alt="The clothing display with a leather jacket on a fixed hanger." loading="lazy"><figcaption><span class="row"><b>Clothing display</b><span class="mono dim">620 × 900 × 450</span></span><span class="t">A rotating case with a fixed hanger. Pay a deposit, the lock opens and you can try the item on.</span></figcaption></figure>
+    <figure class="organ crop rv" style="--ar:1/1"><img src="seyyar/organ-small.jpg" alt="The small display with a pocket watch on a suede base." loading="lazy"><figcaption><span class="row"><b>Small display</b><span class="mono dim">240 × 240 × 240</span></span><span class="t">Watches, jewellery and small collectibles. Suede base and inner light.</span></figcaption></figure>
+    <figure class="organ crop rv" style="--ar:1/1"><img src="seyyar/organ-ring.jpg" alt="The ring box with rows of rings." loading="lazy"><figcaption><span class="row"><b>Ring box</b><span class="mono dim">480 × 40 × 120</span></span><span class="t">Sets of three rings. A Fresnel lens makes each ring read three times larger from the right angle.</span></figcaption></figure>
+    <figure class="organ crop rv" style="--ar:1/1"><img src="seyyar/organ-single.jpg" alt="The single item display with a handbag on a hanger." loading="lazy"><figcaption><span class="row"><b>Single item display</b><span class="mono dim">620 × 900 × 450</span></span><span class="t">Bags, shoes and large textile pieces, held by an inner hanger.</span></figcaption></figure>
+    <figure class="organ crop rv" style="--ar:1/1"><img src="seyyar/organ-frame.jpg" alt="The frame display holding a painting at an angle." loading="lazy"><figcaption><span class="row"><b>Frame display</b><span class="mono dim">620 × 900 × 450</span></span><span class="t">Paintings, prints and photographs, held at a readable angle.</span></figcaption></figure>
+    <figure class="organ crop rv" style="--ar:1/1"><img src="seyyar/organ-medium.jpg" alt="The medium display with a vase." loading="lazy"><figcaption><span class="row"><b>Medium display</b><span class="mono dim">620 × 900 × 450</span></span><span class="t">Vases, sculptures and mid size objects.</span></figcaption></figure>
+  </div>
+  <div class="g g21">
+    <figure class="crop rv" style="--ar:16/9"><img src="seyyar/fresnel.jpg" alt="Three rings behind Fresnel lenses." loading="lazy"><figcaption class="mono">Fresnel lens</figcaption></figure>
+    <figure class="crop rv" style="--ar:8/9"><img src="seyyar/hanger.jpg" alt="A leather jacket on the fixed hanger under a light strip." loading="lazy"><figcaption class="mono">Fixed hanger</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="journey"><div class="wrap">
+  <div class="head">
+    <div>
+      <span class="mono num">06 · Journey</span>
+      <h2>From consign to collect.</h2>
+      <p>Seyyar is a phygital service. Each step happens partly at the unit and partly in the app.</p>
+    </div>
+    <ol class="list">
+      <li><span class="mono">01</span><b>Consign</b><span>Photograph, reserve a slot, drop off.</span></li>
+      <li><span class="mono">02</span><b>Try on</b><span>Scan, pay a deposit, the lock opens.</span></li>
+      <li><span class="mono">03</span><b>Bid</b><span>At the glass, in the app or at the kiosk.</span></li>
+      <li><span class="mono">04</span><b>Countdown</b><span>The last seconds, together.</span></li>
+      <li><span class="mono">05</span><b>Collect</b><span>Scan the code and take the object.</span></li>
+    </ol>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="head">
+        <div><span class="mono num">Step 01</span><h3>Consign</h3></div>
+        <p>The seller photographs the object and the system suggests a slot. They add the story, the price and the auction length, then drop the object at the reserved unit. The auction starts once the system checks the item.</p>
+      </div>
+      <div class="pair">
+        <figure class="crop rv" style="--ar:4/5"><img src="seyyar/consign.jpg" alt="A seller places a pocket watch into a Seyyar unit while checking the app." loading="lazy"></figure>
+        <div class="phone rv"><img src="seyyar/app-consign-1.jpg" alt="App screen: the pocket watch is detected and a slot is suggested." loading="lazy"></div>
+        <div class="phone rv"><img src="seyyar/app-consign-2.jpg" alt="App screen: slot B-03 is reserved for 12 hours with a QR code." loading="lazy"></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="head">
+        <div><span class="mono num">Step 02</span><h3>Try on</h3></div>
+        <p>A visitor scans the code on the glass and pays a deposit. The lock opens for a set time. After trying, the item goes back on the hanger and the deposit returns.</p>
+      </div>
+      <div class="g g4" style="margin-top:48px">
+        <figure class="crop rv" style="--ar:5/6"><img src="seyyar/try-scan.jpg" alt="A visitor scans the QR code on the display glass." loading="lazy"><figcaption class="mono">01 Scan the code</figcaption></figure>
+        <figure class="crop rv" style="--ar:5/6"><img src="seyyar/try-reach.jpg" alt="The visitor reaches for the jacket inside the open display." loading="lazy"><figcaption class="mono">02 Reach the item</figcaption></figure>
+        <figure class="crop rv" style="--ar:5/6"><img src="seyyar/try-mirror.jpg" alt="The visitor tries the jacket on in front of a mirror." loading="lazy"><figcaption class="mono">03 Try it on</figcaption></figure>
+        <figure class="crop rv" style="--ar:5/6"><img src="seyyar/try-hang.jpg" alt="The visitor hangs the jacket back on the hanger." loading="lazy"><figcaption class="mono">04 Hang it back</figcaption></figure>
+      </div>
+      <div class="phones g4" style="display:grid;margin-top:40px">
+        <div class="phone rv"><img src="seyyar/app-try-1.jpg" alt="App screen: lot 37, a leather jacket from the 1980s, with a try on option." loading="lazy"></div>
+        <div class="phone rv"><img src="seyyar/app-try-2.jpg" alt="App screen: the try on deposit and payment method." loading="lazy"></div>
+        <div class="phone rv"><img src="seyyar/app-try-3.jpg" alt="App screen: the lock is open with a five minute timer." loading="lazy"></div>
+        <div class="phone rv"><img src="seyyar/app-try-4.jpg" alt="App screen: the item is returned and the deposit refunded." loading="lazy"></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="head">
+        <div><span class="mono num">Step 03</span><h3>Bid</h3></div>
+        <p>Screens on the unit show the live lots. Visitors judge the objects through the glass and bid from the app or the kiosk. Bids update live and the highest bid stays visible.</p>
+      </div>
+      <figure class="rv" style="margin-top:48px"><img src="seyyar/bid.jpg" alt="People in front of two Seyyar units with live auction screens, a kiosk on the left and a man bidding on his phone." loading="lazy"></figure>
+      <div class="trio">
+        <figure class="crop rv" style="--ar:4/3"><img src="seyyar/bid-glass.jpg" alt="A visitor looks at rings through the glass." loading="lazy"><figcaption class="mono">At the glass</figcaption></figure>
+        <div class="phone rv"><img src="seyyar/app-bid.jpg" alt="App screen: live lot, a vintage turntable, with the bid controls." loading="lazy"></div>
+        <p class="note rv">The kiosk and the app show the same lot, time and bid. Anyone at the unit can bid without the app.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="head">
+        <div><span class="mono num">Step 04</span><h3>Countdown</h3></div>
+        <p>The last seconds play out on the unit screens. People gather in front of the glass and follow the result together.</p>
+      </div>
+    </div>
+  </div>
+</div>
+  <figure class="bleed rv"><img src="seyyar/countdown.jpg" alt="A crowd at night in front of two units. One screen counts down the last seconds, the other shows a sold lot." loading="lazy"></figure>
+<div class="wrap">
+  <div class="steps" style="margin-top:0">
+    <div class="step">
+      <div class="head">
+        <div><span class="mono num">Step 05</span><h3>Collect</h3></div>
+        <p>The winner gets a notification, scans the code at the unit and takes the object home.</p>
+      </div>
+      <figure class="rv" style="margin-top:48px"><img src="seyyar/collect.jpg" alt="A woman walks away from a Seyyar unit holding a vase." loading="lazy"></figure>
+      <div class="trio">
+        <figure class="crop rv" style="--ar:4/5"><img src="seyyar/collect-scan.jpg" alt="The winner scans the code on the unit to open the door." loading="lazy"><figcaption class="mono">Scan to open</figcaption></figure>
+        <div class="phone rv"><img src="seyyar/app-collect.jpg" alt="App screen: you won the ceramic vase, payment confirmed, scan to collect." loading="lazy"></div>
+        <p class="note rv">The app confirms the payment, releases the deposit and shows which slot to open.</p>
+      </div>
+      <div class="credits">
+        <span class="mono">Project</span><span>Diploma project, Industrial Design</span>
+        <span class="mono">School</span><span>Mimar Sinan Fine Arts University</span>
+        <span class="mono">Year</span><span>2026</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <a class="mono" href="index.html#seyyar">← All projects</a>
+  <a class="next" href="index.html#ilin">ILIN →</a>
+</div></footer>
+
+<script>
+{
+  const rows=[['Shopping mall',[5,5,1,1,3,3]],['Grand Bazaar',[3,5,5,3,1,1]],['Military Museum',[3,1,5,5,1,1]],['Metro station',[1,3,1,1,5,5]]];
+  const dot=(v)=>{const s=6+v*7;const hi=v>=5;return `<i class="dot${hi?' hi':''}" style="width:${s}px;height:${s}px;opacity:${hi?1:(0.12+v*0.12).toFixed(2)}"></i>`};
+  document.getElementById('mx').innerHTML=rows.map(([n,v])=>`<tr><td>${n}</td>${v.map(x=>`<td>${dot(x)}</td>`).join('')}</tr>`).join('');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>
